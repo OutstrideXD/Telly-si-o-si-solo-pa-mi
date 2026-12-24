@@ -2921,7 +2921,8 @@ add(tellyLog);
 	if (n == null || !n.mustPress || n.tooLate || n.wasGoodHit || n.blockHit || n.isSustainNote || n.noteData != key) return false;
 	if (strumsBlocked[n.noteData]) return false;
 	var diff:Float = Math.abs(n.strumTime - Conductor.songPosition);
-	return n.canBeHit || diff <= Conductor.safeZoneOffset;
+	var safeWindow:Float = (Conductor.safeZoneOffset > 10) ? Conductor.safeZoneOffset : 166.6;
+return n.canBeHit || diff <= safeWindow;
 });
 
 		
