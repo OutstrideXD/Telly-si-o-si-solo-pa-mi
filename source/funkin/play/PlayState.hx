@@ -696,6 +696,11 @@ for (ev in TellyCharacterSwitcher.caEvents) addCharacterToList(ev.charName, 1);
 
 		cacheCountdown();
 		cachePopUpScore();
+var tellyLog = new flixel.text.FlxText(10, 10, 600, "TELLY LOG: Esperando toque...", 16);
+tellyLog.setFormat(Paths.font("vcr.ttf"), 16, flixel.util.FlxColor.YELLOW, LEFT, OUTLINE, flixel.util.FlxColor.BLACK);
+tellyLog.cameras = [camOther];
+tellyLog.name = "tellyLog";
+add(tellyLog);
 
 		if(eventNotes.length < 1) checkEventNote();
 	}
@@ -2921,6 +2926,22 @@ for (ev in TellyCharacterSwitcher.caEvents) addCharacterToList(ev.charName, 1);
 
 		
 		plrInputNotes.sort(sortHitNotes);
+var logTxt = cast(members.filter(m -> m != null && Std.isOfType(m, flixel.text.FlxText) && cast(m, flixel.text.FlxText).name == "tellyLog")[0], flixel.text.FlxText);
+if (logTxt != null) {
+	var msg = 'TOQUE carril=$key | notasEnPantalla=${notes.length} | golpeables=${plrInputNotes.length}';
+	if (plrInputNotes.length == 0) {
+		var mismaLinea = notes.members.filter(n -> n != null && n.noteData == key);
+		if (mismaLinea.length == 0) msg += '\nMOTIVO: No hay ninguna nota en carril $key';
+		else {
+			var n = mismaLinea[0];
+			var diff = Math.round(n.strumTime - Conductor.songPosition);
+			msg += '\nMOTIVO: mustPress=${n.mustPress} | diff=${diff}ms | safe=${Math.round(Conductor.safeZoneOffset)}ms | tooLate=${n.tooLate} | block=${n.blockHit}';
+		}
+	} else {
+		msg += '\nOK: Entrando a goodNoteHit()';
+	}
+	logTxt.text = msg;
+}
 
 		if (plrInputNotes.length != 0) { // slightly faster than doing `> 0` lol
 			var funnyNote:Note = plrInputNotes[0]; // front note
