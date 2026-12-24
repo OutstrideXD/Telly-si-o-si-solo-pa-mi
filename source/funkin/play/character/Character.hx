@@ -151,10 +151,12 @@ class Character extends FlxSprite
 		scale.set(1, 1);
 		updateHitbox();
 
-				var isCustomTelly:Bool = json.image != null && (json.image.endsWith('.cc') || json.image.endsWith('.ca'));
+			var imgPath:String = json.image != null ? Std.string(json.image) : '';
+var isCustomTelly:Bool = StringTools.endsWith(imgPath, '.cc') || StringTools.endsWith(imgPath, '.ca');
+
 		if (isCustomTelly)
 		{
-			var ext:String = json.image.endsWith('.cc') ? 'cc' : 'ca';
+			var ext:String = json.image.endsWith(imgPath, '.cc') ? 'cc' : 'ca';
 			var baseName:String = json.image.substr(0, json.image.length - 3);
 			var idleGfx = Paths.image(json.image);
 			if (idleGfx != null)
