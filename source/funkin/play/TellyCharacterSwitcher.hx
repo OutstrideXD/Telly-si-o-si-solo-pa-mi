@@ -1,7 +1,10 @@
 package funkin.play;
+
 using StringTools;
+
 import sys.FileSystem;
 import sys.io.File;
+import funkin.backend.Paths;
 
 typedef CharChangeEvent = {
 	var step:Int;
@@ -15,8 +18,18 @@ class TellyCharacterSwitcher
 
 	public static function loadSongChanges(songFolder:String):Void
 	{
-		ccEvents = parseFile('mods/songs/$songFolder/bf.cc');
-		caEvents = parseFile('mods/songs/$songFolder/dad.ca');
+		var ccPath = Paths.mods('songs/$songFolder/bf.cc');
+		var caPath = Paths.mods('songs/$songFolder/dad.ca');
+
+		#if MODS_ALLOWED
+		var modCc = Paths.modFolders('songs/$songFolder/bf.cc');
+		var modCa = Paths.modFolders('songs/$songFolder/dad.ca');
+		if (FileSystem.exists(modCc)) ccPath = modCc;
+		if (FileSystem.exists(modCa)) caPath = modCa;
+		#end
+
+		ccEvents = parseFile(ccPath);
+		caEvents = parseFile(caPath);
 	}
 
 	private static function parseFile(path:String):Array<CharChangeEvent>

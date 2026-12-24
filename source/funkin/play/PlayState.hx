@@ -3066,19 +3066,24 @@ if (controls.controllerMode && pressArray.contains(true))
 		{
 			if (notes.length > 0) {
 				for (n in notes) { // I can't do a filter here, that's kinda awesome
-					var canHit:Bool = (n != null && n.canBeHit
-						&& n.mustPress && !n.tooLate && !n.wasGoodHit && !n.blockHit);
+					var safeWin:Float = (Conductor.safeZoneOffset > 10) ? Conductor.safeZoneOffset : 166.6;
+var inTime:Bool = n != null && (n.canBeHit || Math.abs(n.strumTime - Conductor.songPosition) <= safeWin);
+var canHit:Bool = (inTime && n.mustPress && !n.tooLate && !n.wasGoodHit && !n.blockHit);
 
-					if (guitarHeroSustains)
-						canHit = canHit && n.parent != null && n.parent.wasGoodHit;
+if (guitarHeroSustains)
+	canHit = canHit && n.parent != null && n.parent.wasGoodHit;
 
-					if (canHit && n.isSustainNote) {
-						var released:Bool = !holdArray[n.noteData];
+if (canHit && n.isSustainNote)
+{
+	var isHeld:Bool = holdArray[n.noteData];
+	#if mobile
+	if (funkin.mobile.input.TouchInput.laneHandledDirectly(n.noteData) isHeld = true;
+	#end
+	if (isHeld)
+		goodNoteHit(n);
+}
 
-						if (!released)
-							goodNoteHit(n);
-					}
-				}
+				
 			}
 
 			if (!holdArray.contains(true) || endingSong)
