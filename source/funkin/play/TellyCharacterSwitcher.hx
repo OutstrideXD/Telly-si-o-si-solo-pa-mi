@@ -2,7 +2,6 @@ package funkin.play;
 using StringTools;
 import sys.FileSystem;
 import sys.io.File;
-import funkin.objects.Character;
 
 typedef CharChangeEvent = {
 	var step:Int;
