@@ -239,7 +239,6 @@ class ChartParser
 
 	public static function stringifyEvents(events:Array<Dynamic>):String
 		return DataUtil.stringify({version: VERSION, events: eventsToV2(events)}, ['values']);
-}
 	public static function isTellyGrid(data:Dynamic):Bool
 		return data != null && Reflect.field(data, 'grid') != null && Std.isOfType(Reflect.field(data, 'grid'), Array);
 
