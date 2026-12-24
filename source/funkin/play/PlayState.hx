@@ -2913,9 +2913,13 @@ for (ev in TellyCharacterSwitcher.caEvents) addCharacterToList(ev.charName, 1);
 
 		// obtain notes that the player can hit
 		var plrInputNotes:Array<Note> = notes.members.filter(function(n:Note):Bool {
-			var canHit:Bool = n != null && !strumsBlocked[n.noteData] && n.canBeHit && n.mustPress && !n.tooLate && !n.wasGoodHit && !n.blockHit;
-			return canHit && !n.isSustainNote && n.noteData == key;
-		});
+	if (n == null || !n.mustPress || n.tooLate || n.wasGoodHit || n.blockHit || n.isSustainNote || n.noteData != key) return false;
+	if (strumsBlocked[n.noteData]) return false;
+	var diff:Float = Math.abs(n.strumTime - Conductor.songPosition);
+	return n.canBeHit || diff <= Conductor.safeZoneOffset;
+});
+
+		
 		plrInputNotes.sort(sortHitNotes);
 
 		if (plrInputNotes.length != 0) { // slightly faster than doing `> 0` lol
@@ -3024,13 +3028,17 @@ for (ev in TellyCharacterSwitcher.caEvents) addCharacterToList(ev.charName, 1);
 		}
 
 		// TO DO: Find a better way to handle controller inputs, this should work for now
-for (i in 0...pressArray.length)
+if (controls.controllerMode && pressArray.contains(true))
 {
-    if (pressArray[i])
+    for (i in 0...pressArray.length)
     {
-        keyPressed(i);
+        if (pressArray[i] #if mobile && !funkin.mobile.input.TouchInput.laneHandledDirectly(i) #end)
+            keyPressed(i);
     }
 }
+
+
+   
 
 		if (startedCountdown && !inCutscene && !boyfriend.stunned && generatedMusic)
 		{

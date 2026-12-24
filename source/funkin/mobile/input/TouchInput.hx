@@ -90,7 +90,10 @@ class TouchInput
 		if (!directPending[lane])
 		{
 			directPending[lane] = true;
-			onLanePress(lane);
+			if (onLanePress != null) onLanePress(lane);
+
+			
+		
 		}
 	}
 
