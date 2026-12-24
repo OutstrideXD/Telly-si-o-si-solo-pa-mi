@@ -687,6 +687,9 @@ class PlayState extends MusicBeatState
 		var splash:NoteSplash = new NoteSplash();
 		grpNoteSplashes.add(splash);
 		splash.alpha = 0.000001; //cant make it invisible or it won't allow precaching
+TellyCharacterSwitcher.loadSongChanges(Paths.formatToSongPath(SONG.song));
+for (ev in TellyCharacterSwitcher.ccEvents) addCharacterToList(ev.charName, 0);
+for (ev in TellyCharacterSwitcher.caEvents) addCharacterToList(ev.charName, 1);
 
 		super.create();
 		Paths.clearUnusedMemory();
@@ -3427,7 +3430,13 @@ for (i in 0...pressArray.length)
 		if(curStep == lastStepHit) {
 			return;
 		}
-
+for (ev in TellyCharacterSwitcher.ccEvents) {
+    if (curStep == ev.step) triggerEvent('Change Character', 'bf', ev.charName, Conductor.songPosition);
+}
+for (ev in TellyCharacterSwitcher.caEvents) {
+    if (curStep == ev.step) triggerEvent('Change Character', 'dad', ev.charName, Conductor.songPosition);
+}
+ 
 		lastStepHit = curStep;
 		setOnScripts('curStep', curStep);
 		callOnScripts('onStepHit');
