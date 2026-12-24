@@ -536,7 +536,9 @@ class Paths
 		if (funkin.graphics.GifLoader.onlyGif(key, parentFolder)) return funkin.graphics.GifLoader.frames(key, parentFolder, allowGPU);
 		#end
 		var imageLoaded:FlxGraphic = image(key, parentFolder, allowGPU);
-		if (imageLoaded == null) return null;
+		if (imageLoaded == null) return null;		var anm:String = atlasData(key, '.Anm', parentFolder);
+		if (anm != null) return FlxAtlasFrames.fromSparrow(imageLoaded, anm);
+
 
 		var xml:String = atlasData(key, '.xml', parentFolder);
 		if (xml != null) return FlxAtlasFrames.fromSparrow(imageLoaded, xml);
@@ -697,6 +699,15 @@ class Paths
 
 	static public function modFolders(key:String)
 	{
+				var customKey:String = key;
+		if (customKey.startsWith('images/')) customKey = 'Imagenes/' + customKey.substr(7);
+		else if (customKey.startsWith('custom_events/')) customKey = 'Events/' + customKey.substr(14);
+		if (customKey != key)
+		{
+			var customFound:String = findModFile(customKey);
+			if (customFound != null) return customFound;
+		}
+
 		if (Mods.currentModDirectory != null && Mods.currentModDirectory.length > 0)
 		{
 			var fileToCheck:String = resolveModPath(mods(Mods.currentModDirectory + '/' + key));
