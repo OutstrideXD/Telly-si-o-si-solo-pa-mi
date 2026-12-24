@@ -24,7 +24,13 @@ class Paths
 	inline public static var PRELOAD_FOLDER = "preload";
 
 	public static var SOUND_FALLBACK_EXTS:Array<String> = #if web [] #else ["ogg", "mp3", "wav", "flac"] #end;
-	public static var IMAGE_FALLBACK_EXTS:Array<String> = ["jpg", "jpeg"];
+	public static var IMAGE_FALLBACK_EXTS:Array<String> = [
+	"jpg", "jpeg",
+	"cc", "ccizquierda", "ccderecha", "ccabajo", "ccarriba",
+	"ca", "caizquierda", "caderecha", "caabajo", "caarriba",
+	"esc", "anm", "icon", "note", "notecolor", "notesplash"
+];
+
 	public static var cachePaths:Bool = true;
 
 	static var pathCache:Map<String, String> = new Map();
