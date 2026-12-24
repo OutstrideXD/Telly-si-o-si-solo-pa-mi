@@ -3077,7 +3077,7 @@ if (canHit && n.isSustainNote)
 {
 	var isHeld:Bool = holdArray[n.noteData];
 	#if mobile
-	if (funkin.mobile.input.TouchInput.laneHandledDirectly(n.noteData) isHeld = true;
+	if (funkin.mobile.input.TouchInput.laneHandledDirectly(n.noteData)) isHeld = true;
 	#end
 	if (isHeld)
 		goodNoteHit(n);
