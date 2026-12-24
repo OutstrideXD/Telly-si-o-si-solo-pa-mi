@@ -3007,7 +3007,7 @@ class PlayState extends MusicBeatState
 	}
 
 	// Hold notes
-	private function keyscheck():Void
+	private function keysCheck():Void
 	{
 		// HOLDING
 		var holdArray:Array<Bool> = [];
