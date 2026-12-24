@@ -3255,6 +3255,7 @@ if (canHit && n.isSustainNote)
 
 		if (!note.isSustainNote) invalidateNote(note);
 	}
+}
 
 	public function goodNoteHit(note:Note):Void
 	{
