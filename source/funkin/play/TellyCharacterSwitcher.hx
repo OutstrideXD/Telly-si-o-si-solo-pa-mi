@@ -4,7 +4,6 @@ using StringTools;
 
 import sys.FileSystem;
 import sys.io.File;
-import Paths;
 
 typedef CharChangeEvent = {
 	var step:Int;
@@ -16,26 +15,19 @@ class TellyCharacterSwitcher
 	public static var ccEvents:Array<CharChangeEvent> = [];
 	public static var caEvents:Array<CharChangeEvent> = [];
 
-	public static function loadSongChanges(songFolder:String):Void
+	public static function loadSongChanges(ccPath:String, caPath:String, ?modCcPath:String = '', ?modCaPath:String = ''):Void
 	{
-		var ccPath = Paths.mods('songs/$songFolder/bf.cc');
-		var caPath = Paths.mods('songs/$songFolder/dad.ca');
+		var finalCc = (modCcPath != '' && FileSystem.exists(modCcPath)) ? modCcPath : ccPath;
+		var finalCa = (modCaPath != '' && FileSystem.exists(modCaPath)) ? modCaPath : caPath;
 
-		#if MODS_ALLOWED
-		var modCc = Paths.modFolders('songs/$songFolder/bf.cc');
-		var modCa = Paths.modFolders('songs/$songFolder/dad.ca');
-		if (FileSystem.exists(modCc)) ccPath = modCc;
-		if (FileSystem.exists(modCa)) caPath = modCa;
-		#end
-
-		ccEvents = parseFile(ccPath);
-		caEvents = parseFile(caPath);
+		ccEvents = parseFile(finalCc);
+		caEvents = parseFile(finalCa);
 	}
 
 	private static function parseFile(path:String):Array<CharChangeEvent>
 	{
 		var list:Array<CharChangeEvent> = [];
-		if (!FileSystem.exists(path)) return list;
+		if (path == '' || !FileSystem.exists(path)) return list;
 
 		var lines = File.getContent(path).split('\n');
 		for (raw in lines)

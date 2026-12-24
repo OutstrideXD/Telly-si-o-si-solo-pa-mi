@@ -687,7 +687,14 @@ class PlayState extends MusicBeatState
 		var splash:NoteSplash = new NoteSplash();
 		grpNoteSplashes.add(splash);
 		splash.alpha = 0.000001; //cant make it invisible or it won't allow precaching
-TellyCharacterSwitcher.loadSongChanges(Paths.formatToSongPath(SONG.song));
+var sFolder = Paths.formatToSongPath(SONG.song);
+TellyCharacterSwitcher.loadSongChanges(
+	Paths.mods('songs/$sFolder/bf.cc'),
+	Paths.mods('songs/$sFolder/dad.ca'),
+	#if MODS_ALLOWED Paths.modFolders('songs/$sFolder/bf.cc') #else '' #end,
+	#if MODS_ALLOWED Paths.modFolders('songs/$sFolder/dad.ca') #else '' #end
+);
+
 for (ev in TellyCharacterSwitcher.ccEvents) addCharacterToList(ev.charName, 0);
 for (ev in TellyCharacterSwitcher.caEvents) addCharacterToList(ev.charName, 1);
 
