@@ -3083,7 +3083,7 @@ if (canHit && n.isSustainNote)
 		goodNoteHit(n);
 }
 
-				
+				}			
 			}
 
 			if (!holdArray.contains(true) || endingSong)
@@ -3255,7 +3255,7 @@ if (canHit && n.isSustainNote)
 
 		if (!note.isSustainNote) invalidateNote(note);
 	}
-}
+
 
 	public function goodNoteHit(note:Note):Void
 	{

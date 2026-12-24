@@ -4,7 +4,7 @@ using StringTools;
 
 import sys.FileSystem;
 import sys.io.File;
-import funkin.backend.Paths;
+import Paths;
 
 typedef CharChangeEvent = {
 	var step:Int;
