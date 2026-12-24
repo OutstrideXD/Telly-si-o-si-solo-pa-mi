@@ -14,14 +14,49 @@ class CharacterParser
 	public static function path(name:String):String
 		return Paths.getPath('data/characters/$name.json', TEXT, null, true);
 
-	public static function exists(name:String):Bool
-		return name != null && Paths.exists(path(name), TEXT);
+		public static function exists(name:String):Bool
+		return name != null && (Paths.exists(path(name), TEXT) || Paths.fileExists('images/$name.cc', IMAGE) || Paths.fileExists('images/$name.ca', IMAGE));
+
 
 	public static function load(name:String):CharacterFile
 	{
 		if (name == null) return null;
 		var raw:String = Paths.getContent(path(name));
-		return raw != null ? parse(raw) : null;
+		if (raw != null) return parse(raw);
+
+		var isCC:Bool = Paths.fileExists('images/$name.cc', IMAGE);
+		var isCA:Bool = !isCC && Paths.fileExists('images/$name.ca', IMAGE);
+		if (isCC || isCA)
+		{
+			var ext:String = isCC ? 'cc' : 'ca';
+			return {
+				animations: [
+					{anim: 'idle', name: 'idle', fps: 24, loop: false, indices: [], offsets: [0, 0]},
+					{anim: 'singLEFT', name: 'left', fps: 24, loop: false, indices: [], offsets: [0, 0]},
+					{anim: 'singDOWN', name: 'down', fps: 24, loop: false, indices: [], offsets: [0, 0]},
+					{anim: 'singUP', name: 'up', fps: 24, loop: false, indices: [], offsets: [0, 0]},
+					{anim: 'singRIGHT', name: 'right', fps: 24, loop: false, indices: [], offsets: [0, 0]}
+			
+					
+				],
+				image: '$name.$ext',
+				scale: 1,
+				sing_duration: 4,
+				healthicon: name,
+				position: [0, 0],
+			
+		
+				camera_position: [0, 0],
+				flip_x: isCC,
+				no_antialiasing: false,
+				healthbar_colors: isCC ? [49, 176, 209] : [175, 102, 206],
+				vocals_file: '',
+				_editor_isPlayer: isCC,
+				render_type: 'sparrow',
+				frame_size: null
+			};
+		}
+		return null;
 	}
 
 	public static function parse(raw:String):CharacterFile

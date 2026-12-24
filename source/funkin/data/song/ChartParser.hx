@@ -240,3 +240,54 @@ class ChartParser
 	public static function stringifyEvents(events:Array<Dynamic>):String
 		return DataUtil.stringify({version: VERSION, events: eventsToV2(events)}, ['values']);
 }
+	public static function isTellyGrid(data:Dynamic):Bool
+		return data != null && Reflect.field(data, 'grid') != null && Std.isOfType(Reflect.field(data, 'grid'), Array);
+
+	public static function fromTellyGrid(data:Dynamic):SwagSong
+	{
+		var song:SwagSong = {
+			song: data.song != null ? Std.string(data.song) : 'Unknown',
+			notes: [],
+			events: [],
+			bpm: DataUtil.toFloat(data.bpm, 120),
+			needsVoices: data.needsVoices != false,
+			speed: DataUtil.toFloat(data.speed, 2),
+			offset: DataUtil.toFloat(data.offset, 0),
+			player1: data.player1 != null ? Std.string(data.player1) : 'bf',
+			player2: data.player2 != null ? Std.string(data.player2) : 'dad',
+			gfVersion: data.gfVersion != null ? Std.string(data.gfVersion) : 'gf',
+			stage: data.stage != null ? Std.string(data.stage) : 'stage',
+			format: FORMAT
+		};
+
+		var stepMs:Float = DataUtil.toFloat(data.stepMs, 100);
+		var lines:Array<Dynamic> = Reflect.field(data, 'grid');
+		var section:SwagSection = {
+			sectionNotes: [],
+			sectionBeats: 4,
+			mustHitSection: true
+		};
+
+		var currentTime:Float = 0;
+		for (rawLine in lines)
+		{
+			var line:String = Std.string(rawLine).trim();
+			if (line.length == 0) continue;
+			var cols:Int = line.length < 4 ? line.length : 4;
+			for (i in 0...cols)
+			{
+				var ch:String = line.charAt(i);
+				if (ch == '#')
+					section.sectionNotes.push([ currentTime, i, 0 ]);
+				else if (ch == '$')
+					section.sectionNotes.push([ currentTime, i + 4, 0 ]);
+			}
+			currentTime += stepMs;
+		}
+
+		song.notes.push(section);
+		if (Reflect.field(data, 'events') != null)
+			song.events = eventsFromV2(data.events);
+		return song;
+	}
+}

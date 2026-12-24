@@ -22,14 +22,27 @@ class StageParser
 	public static function path(name:String):String
 		return Paths.getPath('stages/$name.json', TEXT, null, true);
 
-	public static function exists(name:String):Bool
-		return name != null && Paths.exists(path(name), TEXT);
+		public static function exists(name:String):Bool
+		return name != null && (Paths.exists(path(name), TEXT) || Paths.fileExists('images/$name.esc', IMAGE));
 
 	public static function load(name:String):StageFile
 	{
 		if (name == null) return null;
 		var raw:String = Paths.getContent(path(name));
-		return raw != null ? parse(raw) : null;
+		if (raw != null) return parse(raw);
+
+		if (Paths.fileExists('images/$name.esc', IMAGE))
+		{
+			var file:StageFile = StageData.dummy();
+			file.objects = [
+				{type: 'sprite', name: 'bg', image: '$name.esc', x: -300, y: -200, scale: [ 1, 1 ], scroll:[ 1, 1 ], alpha: 1, angle: 0, color: 'FFFFFF', antialiasing: true, filters: DEFAULT_FILTERS},
+				{type: 'gf'},
+				{type: 'dad'},
+				{type: 'boyfriend'}
+			];
+			return file;
+		}
+		return null;
 	}
 
 	public static function parse(raw:String):StageFile

@@ -166,7 +166,11 @@ class Song
 
 	public static function parseJSON(rawData:String, ?nameForError:String = null, ?convertTo:String = 'psych_v1'):SwagSong
 	{
-		var parsed:Dynamic = Json.parse(rawData);
+
+		
+	var parsed:Dynamic = Json.parse(rawData);		if(funkin.data.song.ChartParser.isTellyGrid(parsed))
+			return funkin.data.song.ChartParser.fromTellyGrid(parsed);
+
 		if(funkin.data.song.ChartParser.isV2(parsed))
 			return funkin.data.song.ChartParser.fromV2(parsed);
 

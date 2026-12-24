@@ -151,12 +151,37 @@ class Character extends FlxSprite
 		scale.set(1, 1);
 		updateHitbox();
 
-		if(!isAnimateAtlas)
+				var isCustomTelly:Bool = json.image != null && (json.image.endsWith('.cc') || json.image.endsWith('.ca'));
+		if (isCustomTelly)
+		{
+			var ext:String = json.image.endsWith('.cc') ? 'cc' : 'ca';
+			var baseName:String = json.image.substr(0, json.image.length - 3);
+			var idleGfx = Paths.image(json.image);
+			if (idleGfx != null)
+			{
+				var atlasFrames = new flixel.graphics.frames.FlxAtlasFrames(idleGfx);
+				atlasFrames.addAtlasFrame(flixel.math.FlxRect.get(0, 0, idleGfx.width, idleGfx.height), flixel.math.FlxPoint.get(idleGfx.width, idleGfx.height), flixel.math.FlxPoint.get(0, 0), 'idle0000');
+				var poses:Array<Array<String>> = [['left', 'izquierda'], ['down', 'abajo'], ['up', 'arriba'], ['right', 'derecha']];
+				for (p in poses)
+				{
+					var poseGfx = Paths.image('$baseName.$ext${p[1]}');
+					if (poseGfx != null)
+					{
+						var subFrames = new flixel.graphics.frames.FlxAtlasFrames(poseGfx);
+						subFrames.addAtlasFrame(flixel.math.FlxRect.get(0, 0, poseGfx.width, poseGfx.height), flixel.math.FlxPoint.get(poseGfx.width, poseGfx.height), flixel.math.FlxPoint.get(0, 0), '${p[0]}0000');
+						atlasFrames.addAtlas(subFrames, true);
+					}
+				}
+				frames = atlasFrames;
+			}
+		}
+		else if(!isAnimateAtlas)
 		{
 			renderType = funkin.graphics.FrameLoader.resolveType(json.image, renderType);
 			if (!funkin.graphics.FrameLoader.apply(this, json.image, renderType, frameSize))
 				frames = Paths.getMultiAtlas(funkin.graphics.FrameLoader.splitImages(json.image));
 		}
+
 		#if flxanimate
 		else
 		{
