@@ -3021,10 +3021,13 @@ class PlayState extends MusicBeatState
 		}
 
 		// TO DO: Find a better way to handle controller inputs, this should work for now
-		if(controls.controllerMode && pressArray.contains(true))
-			for (i in 0...pressArray.length)
-				if(pressArray[i]#if mobile && !funkin.mobile.input.TouchInput.laneHandledDirectly(i) #end)
-					keyPressed(i);
+for (i in 0...pressArray.length)
+{
+    if (pressArray[i])
+    {
+        keyPressed(i);
+    }
+}
 
 		if (startedCountdown && !inCutscene && !boyfriend.stunned && generatedMusic)
 		{
